@@ -449,7 +449,15 @@ class LaporanDetailResource extends Resource
                                         Forms\Components\FileUpload::make('file_path')
                                             ->label('Berkas Lampiran')
                                             ->directory('spko-dokumen')
-                                            ->acceptedFileTypes(['application/pdf', 'image/jpeg', 'image/png', 'image/jpg'])
+                                            ->acceptedFileTypes([
+                                                'application/pdf',
+                                                'application/x-pdf',
+                                                'application/acrobat',
+                                                'application/vnd.pdf',
+                                                'image/jpeg',
+                                                'image/png',
+                                                'image/jpg',
+                                            ])
                                             ->maxSize(10240) // 10MB
                                             ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                                 $cleanName = preg_replace('/[^a-zA-Z0-9_\-\.]/', '_', $file->getClientOriginalName());

@@ -206,6 +206,9 @@ class LaporanKinerjaV2Resource extends Resource
                                     ->maxSize(20480) // 20 MB
                                     ->acceptedFileTypes([
                                         'application/pdf',
+                                        'application/x-pdf',
+                                        'application/acrobat',
+                                        'application/vnd.pdf',
                                         'application/msword',
                                         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
                                         'application/vnd.ms-excel',

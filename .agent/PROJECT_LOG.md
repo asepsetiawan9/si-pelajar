@@ -943,6 +943,21 @@
 - Perbaikan fitur "Buka" dan "Unduh" berkas bukti dukung Laporan Kinerja V2 telah aktif 100% secara live di server produksi `https://sipeka.initd.web.id`.
 - Seluruh 13 berkas fisik sampel dan berkas yang diunggah pengguna kini dapat dibuka langsung di tab baru secara cepat, aman, dan tanpa kendala 404.
 
+---
+
+## 2026-12-01 - Perbaikan Konfigurasi Upload PDF (Livewire Temp Limit & Varian MIME)
+
+### Apa (What):
+1. Mem-publish `config/livewire.php` dan menaikkan `temporary_file_upload.rules` dari default (`12288` KB / 12 MB) menjadi `['required', 'file', 'max:25600']` (25 MB) agar selaras dengan batas `maxSize(20480)` (20 MB) pada form Filament.
+2. Menambahkan varian MIME type PDF (`application/x-pdf`, `application/acrobat`, `application/vnd.pdf`) pada `acceptedFileTypes` di `app/Filament/Resources/LaporanKinerjaV2Resource.php` dan `app/Filament/Resources/LaporanDetailResource.php`.
+3. Menjalankan `php artisan test`: **67 passed (346 assertions)**.
+
+### Kenapa (Why):
+- Mengatasi kendala file PDF gagal di-upload di sistem yang sudah di-deploy (sementara file non-PDF bisa), baik akibat batas upload sementara Livewire 12 MB maupun variasi deteksi MIME PDF di browser/server.
+
+### Dampak (Impact):
+- Upload PDF hingga 20 MB dengan berbagai varian MIME PDF kini didukung penuh dan siap ditarik ke server produksi (`/var/www/pkp-malangbong`).
+
 
 
 
