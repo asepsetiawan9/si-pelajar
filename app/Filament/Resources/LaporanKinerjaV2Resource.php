@@ -203,7 +203,7 @@ class LaporanKinerjaV2Resource extends Resource
                                     ->openable()
                                     ->downloadable()
                                     ->previewable()
-                                    ->maxSize(20480) // 20 MB
+                                    ->maxSize(51200) // 50 MB
                                     ->acceptedFileTypes([
                                         'application/pdf',
                                         'application/x-pdf',
@@ -218,7 +218,7 @@ class LaporanKinerjaV2Resource extends Resource
                                         'application/zip',
                                         'application/x-zip-compressed',
                                     ])
-                                    ->helperText('Dapat mengunggah beberapa berkas sekaligus. Maksimal 20MB per berkas.')
+                                    ->helperText('Dapat mengunggah beberapa berkas sekaligus. Maksimal 50MB per berkas.')
                                     ->columnSpanFull()
                                     ->disabled(fn (?Model $record) => static::isFormLockedForUser($record, $user)),
                             ]),
